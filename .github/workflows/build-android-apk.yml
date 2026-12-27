@@ -41,7 +41,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir -p extracted
-          unzip -q PartTrace-Consolidated-Source-Candidate.zip -d extracted
+          unzip -q PartTrace-Our-Work-Implementation.zip -d extracted
 
       - name: Locate Android project
         run: |
