@@ -14,48 +14,45 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Check out repository
       - name: Check out repository
         uses: actions/checkout@v5
 
-      # 2. Set up Java 17
       - name: Set up Java 17
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      # 3. Set up Gradle
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
 
-      # 4. Set up Android SDK
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
 
-      # 5. Install Android SDK packages
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      # 6. Extract latest PartTrace project
       - name: Extract Android project
         run: |
           mkdir -p extracted
 
-          if [ ! -f "PartTrace-Server-Session-Update.zip" ]; then
-            echo "ERROR: PartTrace-Out-Work-Implementation.zip not found"
+          ZIP_FILE="PartTrace-Our-Work-Implementation.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: $ZIP_FILE not found in repository root"
+            echo "Available ZIP files:"
+            find . -maxdepth 2 -iname "*.zip"
             exit 1
           fi
 
-          unzip -q PartTrace-Out-Work-Implementation.zip -d extracted
+          unzip -q "$ZIP_FILE" -d extracted
 
-      # 7. Locate Android project
       - name: Locate Android project
         run: |
           PROJECT_DIR=$(find extracted -name settings.gradle.kts -printf '%h\n' | head -n 1)
@@ -66,16 +63,13 @@ jobs:
           fi
 
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-
           echo "Android project found at: $PROJECT_DIR"
 
-      # 8. Build debug APK
       - name: Build debug APK
         run: |
           cd "$PROJECT_DIR"
           gradle --no-daemon assembleDebug
 
-      # 9. Verify APK
       - name: Verify APK
         run: |
           APK_PATH="$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk"
@@ -88,7 +82,6 @@ jobs:
           echo "APK successfully generated"
           ls -lh "$APK_PATH"
 
-      # 10. Upload APK
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
