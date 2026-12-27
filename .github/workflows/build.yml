@@ -1,4 +1,3 @@
-```yaml
 name: Build PartTrace APK
 
 on:
@@ -52,4 +51,3 @@ jobs:
           name: PartTrace-debug-apk
           path: PackingPhotoManager/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-```
