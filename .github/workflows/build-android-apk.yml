@@ -49,11 +49,11 @@ jobs:
           mkdir -p extracted
 
           if [ ! -f "PartTrace-Server-Session-Update.zip" ]; then
-            echo "ERROR: PartTrace-Server-Session-Update.zip not found"
+            echo "ERROR: PartTrace-Out-Work-Implementation.zip not found"
             exit 1
           fi
 
-          unzip -q PartTrace-Server-Session-Update.zip -d extracted
+          unzip -q PartTrace-Out-Work-Implementation.zip -d extracted
 
       # 7. Locate Android project
       - name: Locate Android project
