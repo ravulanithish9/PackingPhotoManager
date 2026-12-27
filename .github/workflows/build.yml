@@ -40,7 +40,7 @@ jobs:
           sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Extract PartTrace project
-        run: unzip -q PartTrace-Light-Dark-Blur-GitHub-Project.zip
+        run: unzip -q PartTrace-Consolidated-Source-Candidate.zip
 
       - name: Build debug APK
         working-directory: PackingPhotoManager
