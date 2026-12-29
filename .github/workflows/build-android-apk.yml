@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p extracted
 
-          ZIP_FILE="PartTrace-Our-Work-Implementation.zip"
+          ZIP_FILE="TRACE-Idempotent-Save-Update.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
             echo "ERROR: $ZIP_FILE not found in repository root"
